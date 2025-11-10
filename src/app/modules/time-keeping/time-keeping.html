@@ -1,0 +1,33 @@
+<div class="p-4 h-screen flex flex-col">
+  <div class="mb-4 flex gap-4 items-center">
+    <input 
+      type="text" 
+      placeholder="Quick search by name..." 
+      (input)="onQuickFilterChange($event)"
+      class="px-3 py-2 border border-gray-300 rounded-md flex-1"
+    />
+    <mat-form-field appearance="outline" class="w-48">
+      <mat-label>Select Month</mat-label>
+      <input 
+        matInput 
+        [matDatepicker]="monthPicker"
+        [value]="selectedMonth()"
+        readonly
+      />
+      <mat-datepicker-toggle matIconSuffix [for]="monthPicker"></mat-datepicker-toggle>
+      <mat-datepicker 
+        #monthPicker 
+        startView="year"
+        (monthSelected)="onMonthChange($event); monthPicker.close()"
+      ></mat-datepicker>
+    </mat-form-field>
+  </div>
+  <div class="flex-1">
+    <app-base-table 
+      [gridOptions]="gridOptions()" 
+      [rowData]="rowData()" 
+      [columnDefs]="columnDefs()"
+      (gridReady)="onGridReady($event)"
+    />
+  </div>
+</div>

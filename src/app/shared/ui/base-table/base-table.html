@@ -1,0 +1,10 @@
+<div class="w-full h-full">
+  <ag-grid-angular
+    [gridOptions]="gridOptions()"
+    [columnDefs]="columnDefs()"
+    [paginationPageSize]="pageSize()"
+    [rowData]="rowData()"
+    (gridReady)="gridReady.emit($event)"
+    [class]="gridClass()">
+  </ag-grid-angular>
+</div>
